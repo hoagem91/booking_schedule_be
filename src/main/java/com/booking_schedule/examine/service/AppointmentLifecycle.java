@@ -15,6 +15,7 @@ public class AppointmentLifecycle {
     private final TimeSlotService timeSlots;
     private final PromotionRepository promotions;
     private final NotificationRepository notifications;
+    private final NotificationOutboxService notificationOutbox;
 
     @Transactional(propagation = Propagation.MANDATORY)
     public void cancel(Appointment appointment, String note, boolean tolerateLegacyCounter) {
@@ -35,8 +36,9 @@ public class AppointmentLifecycle {
 
     @Transactional(propagation = Propagation.MANDATORY)
     public void notifyPatient(Appointment appointment, String title, String type) {
-        notifications.save(Notification.builder().user(appointment.getPatient().getUser()).title(title)
+        Notification notification = notifications.save(Notification.builder().user(appointment.getPatient().getUser()).title(title)
                 .content("Lịch hẹn " + appointment.getAppointmentCode() + " ngày " + appointment.getAppointmentDate()
                         + ": " + appointment.getStatus()).type(type).referenceId(appointment.getId()).build());
+        notificationOutbox.enqueue(notification);
     }
 }
