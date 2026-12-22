@@ -27,6 +27,20 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
+    consumer:
+      group-id: ${KAFKA_NOTIFICATION_EMAIL_GROUP:examine-notification-email}
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
   servlet:
     multipart:
       max-file-size: 500MB
@@ -68,3 +82,17 @@ assistant:
   groq:
     api-key: ${GROQ_API_KEY:}
     model: ${GROQ_MODEL:llama-3.3-70b-versatile}
+
+app:
+  kafka:
+    notification-topic: ${KAFKA_NOTIFICATION_TOPIC:examine.notifications.v1}
+    outbox-publish-interval-ms: ${KAFKA_OUTBOX_PUBLISH_INTERVAL_MS:5000}
+    email-dead-letter-topic: ${KAFKA_NOTIFICATION_EMAIL_DLT:examine.notifications.email.dlt}
+  notification:
+    email:
+      enabled: ${NOTIFICATION_EMAIL_ENABLED:true}
+      brevo:
+        base-url: ${BREVO_API_URL:https://api.brevo.com}
+        api-key: ${BREVO_API_KEY:}
+        sender-name: ${BREVO_SENDER_NAME:Examine Clinic}
+        sender-email: ${BREVO_SENDER_EMAIL:hoang9124bc@gmail.com}

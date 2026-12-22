@@ -105,6 +105,8 @@ public enum ErrorCode {
     APPOINTMENT_INVALID_SETTING(8012, "CANCEL_BEFORE_HOURS must be a nonnegative integer", HttpStatus.CONFLICT),
     APPOINTMENT_TOO_EARLY(8013, "Appointment has not started or ended yet", HttpStatus.CONFLICT),
     REVIEW_NOT_ALLOWED(8014, "Only a completed appointment can be reviewed once", HttpStatus.CONFLICT),
+    NOTIFICATION_NOT_FOUND(9101, "Notification not found", HttpStatus.NOT_FOUND),
+    NOTIFICATION_INVALID_REQUEST(9102, "Page must be nonnegative and size must be between 1 and 100", HttpStatus.BAD_REQUEST),
     ROOM_CODE_EXISTS(9001, "Room code already exists", HttpStatus.CONFLICT),
     ROOM_INVALID_REQUEST(9002, "Invalid room data or status", HttpStatus.BAD_REQUEST),
     ROOM_HAS_FUTURE_SCHEDULES(9003, "Cancel or move OPEN/FULL schedules from today onward before closing the room", HttpStatus.CONFLICT),
